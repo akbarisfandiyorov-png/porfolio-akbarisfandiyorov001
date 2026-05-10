@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin — xabarlar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=Outfit:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <div id="gate" class="gate">
+      <div class="gate-card">
+        <h1>Admin</h1>
+        <p class="muted">Kirish uchun parol (<code>js/config.js</code> — <strong>ADMIN_PASS</strong>).</p>
+        <form id="login-form">
+          <label>
+            Parol
+            <input type="password" id="admin-pass" autocomplete="current-password" required />
+          </label>
+          <p id="login-err" class="err" role="alert"></p>
+          <button type="submit" class="btn">Kirish</button>
+        </form>
+        <a class="back" href="index.html">← Saytga qaytish</a>
+      </div>
+    </div>
+
+    <div id="panel" class="panel" hidden>
+      <header class="topbar">
+        <div>
+          <h1>Xabarlar</h1>
+          <p class="muted"><span id="count">0</span> ta yozuv · brauzer <code>localStorage</code></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="btn-export">JSON eksport</button>
+          <button type="button" class="btn danger" id="btn-clear">Hammasini o‘chirish</button>
+          <a class="btn ghost" href="index.html">Sayt</a>
+        </div>
+      </header>
+
+      <p class="note muted">
+        Eslatma: xabarlar faqat shu brauzer va qurilmada saqlanadi. Ishonchli saqlash uchun keyinchalik backend yoki
+        Telegram bot ulashingiz mumkin.
+      </p>
+
+      <ul id="list" class="msg-list"></ul>
+      <p id="empty" class="empty muted" hidden>Hozircha xabar yo‘q.</p>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
